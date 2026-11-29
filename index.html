@@ -98,6 +98,17 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backd
 /* product grid */
 .grid{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 18px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .grid::-webkit-scrollbar{display:none}
+.grid,.mods{scroll-snap-type:x mandatory;scroll-behavior:smooth}
+.grid .card,.mods a{scroll-snap-align:start}
+.modwrap{margin-top:18px}
+.modwrap h4{font-size:15px;color:var(--muted);font-weight:600;margin:0 2px 10px}
+.mods{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none}
+.mods::-webkit-scrollbar{display:none}
+.mods a{flex:0 0 min(40vw,170px);border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#fff;box-shadow:0 8px 22px -14px rgba(124,58,237,.45);animation:bob 3s ease-in-out infinite}
+.mods a:nth-child(even){animation-delay:-1.5s}
+.mods img{width:100%;aspect-ratio:360/509;object-fit:cover;display:block}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.mods a{animation:none}}
 .grid .card{flex:0 0 min(78vw,300px)}
 .card{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line2);box-shadow:0 6px 24px -14px rgba(23,18,31,.18);transition:transform .3s,border-color .3s,box-shadow .3s}
 .card:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 22px 50px -24px rgba(124,58,237,.35)}
@@ -262,7 +273,7 @@ footer a:hover{color:var(--ink)}
 /* ===== DATA PRODUK — ubah di sini saja ===== */
 const PRODUK = [
   {id:"anak", unggulan:true, badge:"Baru · KLISA Kids", nama:"Paket Belajar Anak Nusantara", sub:"10 modul PDF siap cetak · 288 halaman · usia 2–9 tahun", harga:69000, coret:149000,
-   img:"img/paket-belajar-anak.webp", url:"https://lynk.id/ibam2178/9k4egv3y57yj",
+   img:"img/paket-belajar-anak.webp", url:"https://lynk.id/ibam2178/9k4egv3y57yj", modul:10,
    poin:["Menulis, membaca, berhitung, dan matematika SD kelas 1–2","Mewarnai Nusantara, komik, doa harian, English, dan coding tanpa gawai","Tema Indonesia, selaras Kurikulum Merdeka, ada panduan orang tua","Bonus hak jual kembali"]},
   {id:"paket", nama:"Paket Hemat 3 Aplikasi", sub:"KasRapi + KasWarga + SewaRapi", tag:"Paling hemat", harga:119000, coret:157000,
    img:"img/paket-3-aplikasi.webp", url:"https://lynk.id/ibam2178/jql9mgyy4063",
@@ -297,7 +308,8 @@ document.getElementById("featured").innerHTML = `
     <div class="price"><b>${rp(f.harga)}</b><s>${rp(f.coret)}</s><span class="save">Hemat ${rp(f.coret-f.harga)}</span></div>
     <div>${beli(f)}</div>
   </div>
-</article>`;
+</article>${f.modul?`
+<div class="modwrap rv"><h4>Intip isi ${f.modul} modulnya →</h4><div class="mods" id="mods">${Array.from({length:f.modul},(_,i)=>{const n=String(i+1).padStart(2,"0");return `<a href="${f.url}" target="_blank" rel="noopener"><img src="img/modul/${n}.webp" alt="Sampul modul ${n}" loading="lazy" width="360" height="509"></a>`}).join("")}</div></div>`:""}`;
 
 document.getElementById("grid").innerHTML = PRODUK.filter(p=>!p.unggulan).map(p=>`
 <article class="card rv">
@@ -310,15 +322,15 @@ document.getElementById("grid").innerHTML = PRODUK.filter(p=>!p.unggulan).map(p=
 </article>`).join("");
 
 
-/* geser otomatis */
-(()=>{const g=document.getElementById("grid");if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-g.innerHTML+=g.innerHTML;g.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));
-let pause=0,x=0;const stop=()=>pause=performance.now()+3000;
-["pointerdown","wheel","touchstart","mouseenter"].forEach(e=>g.addEventListener(e,stop,{passive:true}));
-g.addEventListener("mousemove",stop,{passive:true});
-(function tick(t){const half=g.scrollWidth/2;
- if(t>pause){x=(pause&&Math.abs(x-g.scrollLeft)>2?g.scrollLeft:x)+.6;if(x>=half)x-=half;g.scrollLeft=x}else{x=g.scrollLeft;if(x>=half){x-=half;g.scrollLeft=x}}
- requestAnimationFrame(tick)})(0)})();
+/* geser otomatis, berhenti di ujung lalu kembali ke awal */
+function autoGeser(g,jeda){if(!g||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ let tunggu=0;const stop=()=>tunggu=Date.now()+5000;
+ ["pointerdown","wheel","touchstart","mouseenter"].forEach(e=>g.addEventListener(e,stop,{passive:true}));
+ setInterval(()=>{if(Date.now()<tunggu||document.hidden)return;const k=g.children[0];if(!k)return;
+  const step=k.getBoundingClientRect().width+parseFloat(getComputedStyle(g).gap||0);
+  if(g.scrollLeft+g.clientWidth>=g.scrollWidth-4)g.scrollTo({left:0});else g.scrollBy({left:step})},jeda)}
+autoGeser(document.getElementById("grid"),3000);
+autoGeser(document.getElementById("mods"),2200);
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 
