@@ -276,7 +276,7 @@ footer a:hover{color:var(--ink)}
 /* ===== DATA PRODUK — ubah di sini saja ===== */
 const PRODUK = [
   {id:"anak", unggulan:true, badge:"Baru · KLISA Kids", nama:"Paket Belajar Anak Nusantara", sub:"10 modul PDF siap cetak · 288 halaman · usia 2–9 tahun", harga:69000, coret:149000,
-   img:"img/paket-belajar-anak.webp", url:"https://lynk.id/ibam2178/9k4egv3y57yj", modul:10,
+   img:"img/paket-belajar-anak.webp", url:"https://lynk.id/ibam2178/9k4egv3y57yj",
    poin:["Menulis, membaca, berhitung, dan matematika SD kelas 1–2","Mewarnai Nusantara, komik, doa harian, English, dan coding tanpa gawai","Tema Indonesia, selaras Kurikulum Merdeka, ada panduan orang tua","Bonus hak jual kembali"]},
   {id:"paket", nama:"Paket Hemat 3 Aplikasi", sub:"KasRapi + KasWarga + SewaRapi", tag:"Paling hemat", harga:119000, coret:157000,
    img:"img/paket-3-aplikasi.webp", url:"https://lynk.id/ibam2178/jql9mgyy4063",
@@ -301,7 +301,7 @@ const beli = (p,cls="btn-p") => `<a class="btn ${cls}" href="${p.url}" target="_
 
 const f = PRODUK.find(p=>p.unggulan);
 document.getElementById("featured").innerHTML = `
-<article class="feat rv${f.modul?" goyang":""}">
+<article class="feat rv${f.id==="anak"?" goyang":""}">
   <div class="img">${media(f)}</div>
   <div class="body">
     <span class="badge">${f.badge||"Paling hemat"}</span>
