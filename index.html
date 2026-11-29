@@ -96,9 +96,9 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backd
 .price .save{font-size:12px;color:var(--pink);font-weight:600}
 
 /* product grid */
-.grid{display:grid;gap:18px;grid-template-columns:1fr}
-@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+.grid{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 18px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.grid::-webkit-scrollbar{display:none}
+.grid .card{flex:0 0 min(78vw,300px)}
 .card{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line2);box-shadow:0 6px 24px -14px rgba(23,18,31,.18);transition:transform .3s,border-color .3s,box-shadow .3s}
 .card:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 22px 50px -24px rgba(124,58,237,.35)}
 .card .img{aspect-ratio:1/1;overflow:hidden;background:var(--bg2);position:relative}
@@ -308,6 +308,17 @@ document.getElementById("grid").innerHTML = PRODUK.filter(p=>!p.unggulan).map(p=
     <div class="foot"><b class="${p.harga===0?"free":""}">${rp(p.harga)}</b>${beli(p, p.harga===0?"btn-g btn-sm":"btn-p btn-sm")}</div>
   </div>
 </article>`).join("");
+
+
+/* geser otomatis */
+(()=>{const g=document.getElementById("grid");if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+g.innerHTML+=g.innerHTML;g.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));
+let pause=0,x=0;const stop=()=>pause=performance.now()+3000;
+["pointerdown","wheel","touchstart","mouseenter"].forEach(e=>g.addEventListener(e,stop,{passive:true}));
+g.addEventListener("mousemove",stop,{passive:true});
+(function tick(t){const half=g.scrollWidth/2;
+ if(t>pause){x=(pause&&Math.abs(x-g.scrollLeft)>2?g.scrollLeft:x)+.6;if(x>=half)x-=half;g.scrollLeft=x}else{x=g.scrollLeft;if(x>=half){x-=half;g.scrollLeft=x}}
+ requestAnimationFrame(tick)})(0)})();
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 
