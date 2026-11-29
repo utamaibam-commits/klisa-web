@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KLISA Aplikasi UMKM</title>
-<meta name="description" content="KLISA: aplikasi offline untuk UMKM. Buku kas, kas RT, usaha rental. Sekali bayar, jalan di Android, iPhone dan laptop.">
+<meta name="description" content="KLISA: aplikasi offline untuk UMKM dan paket belajar anak siap cetak. Buku kas, kas RT, usaha rental. Sekali bayar, jalan di Android, iPhone dan laptop.">
 <meta property="og:title" content="KLISA | Aplikasi UMKM">
 <meta property="og:description" content="Aplikasi offline untuk usaha kecil. Sekali bayar, data tetap di HP kamu.">
 <meta property="og:image" content="https://klisa.my.id/img/logo-klisa-512.png">
@@ -197,7 +197,7 @@ footer a:hover{color:var(--ink)}
   <section id="produk" class="wrap">
     <div class="sh rv">
       <div class="eyebrow">Koleksi</div>
-      <h2 class="serif">Pilih alat yang pas untuk usahamu</h2>
+      <h2 class="serif">Pilih yang pas untukmu</h2>
       <p>Klik “Beli” dan kamu langsung masuk ke halaman produknya. Pembayaran aman lewat Lynk.id, aplikasi dikirim otomatis.</p>
     </div>
     <div id="featured"></div>
@@ -261,9 +261,12 @@ footer a:hover{color:var(--ink)}
 <script>
 /* ===== DATA PRODUK — ubah di sini saja ===== */
 const PRODUK = [
-  {id:"paket", unggulan:true, nama:"Paket Hemat 3 Aplikasi", sub:"KasRapi + KasWarga + SewaRapi", harga:119000, coret:157000,
+  {id:"anak", unggulan:true, badge:"Baru · KLISA Kids", nama:"Paket Belajar Anak Nusantara", sub:"10 modul PDF siap cetak · 288 halaman · usia 2–9 tahun", harga:69000, coret:149000,
+   img:"img/paket-belajar-anak.webp", url:"https://lynk.id/ibam2178/9k4egv3y57yj",
+   poin:["Menulis, membaca, berhitung, dan matematika SD kelas 1–2","Mewarnai Nusantara, komik, doa harian, English, dan coding tanpa gawai","Tema Indonesia, selaras Kurikulum Merdeka, ada panduan orang tua","Bonus hak jual kembali"]},
+  {id:"paket", nama:"Paket Hemat 3 Aplikasi", sub:"KasRapi + KasWarga + SewaRapi", tag:"Paling hemat", harga:119000, coret:157000,
    img:"img/paket-3-aplikasi.webp", url:"https://lynk.id/ibam2178/jql9mgyy4063",
-   poin:["Buku kas, stok & laba bersih untuk warung dan toko","Kas RT, iuran warga & arisan","Kelola usaha rental: jadwal, sewa, laporan","Sekali bayar, untuk semua perangkat"]},
+   desc:"Tiga aplikasi sekaligus: buku kas toko, kas RT dan arisan, serta kelola usaha rental. Hemat Rp38.000."},
   {id:"kasrapi", nama:"KasRapi", sub:"Buku kas, stok & laba bersih", tag:"Toko & warung", harga:59000, img:"img/kasrapi.webp", url:"https://lynk.id/ibam2178/ng4lj65pj2w9",
    desc:"Catat pemasukan, pengeluaran, dan stok barang. Laba bersih langsung kelihatan tanpa hitung manual."},
   {id:"kaswarga", nama:"KasWarga", sub:"Kas RT, iuran warga & arisan", harga:39000, img:"img/kaswarga.webp", url:"https://lynk.id/ibam2178/mljdgeezwklx",
@@ -287,7 +290,7 @@ document.getElementById("featured").innerHTML = `
 <article class="feat rv">
   <div class="img">${media(f)}</div>
   <div class="body">
-    <span class="badge">Paling hemat</span>
+    <span class="badge">${f.badge||"Paling hemat"}</span>
     <h3 class="serif">${f.nama}</h3>
     <div style="color:var(--violet2);font-weight:500">${f.sub}</div>
     <ul>${f.poin.map(x=>`<li>${x}</li>`).join("")}</ul>
