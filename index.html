@@ -55,6 +55,7 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backd
 .btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(124,58,237,.7)}
 .btn-g{border:1px solid var(--line);color:var(--ink);background:#fff}
 .btn-g:hover{background:var(--bg2)}
+.demo-btn{display:flex;width:100%;margin-top:10px}
 .btn-sm{padding:9px 16px;font-size:13px}
 
 /* hero */
@@ -269,11 +270,11 @@ const PRODUK = [
   {id:"paket", nama:"Paket Hemat 3 Aplikasi", sub:"KasRapi + KasWarga + SewaRapi", tag:"Paling hemat", harga:119000, coret:157000,
    img:"img/paket-3-aplikasi.webp", url:"https://lynk.id/ibam2178/jql9mgyy4063",
    desc:"Tiga aplikasi sekaligus: buku kas toko, kas RT dan arisan, serta kelola usaha rental. Hemat Rp38.000."},
-  {id:"kasrapi", nama:"KasRapi", sub:"Buku kas, stok & laba bersih", tag:"Toko & warung", harga:59000, img:"img/kasrapi.webp", url:"https://lynk.id/ibam2178/ng4lj65pj2w9",
+  {id:"kasrapi", nama:"KasRapi", sub:"Buku kas, stok & laba bersih", tag:"Toko & warung", harga:59000, img:"img/kasrapi.webp", url:"https://lynk.id/ibam2178/ng4lj65pj2w9", demo:"demo/kasrapi/",
    desc:"Catat pemasukan, pengeluaran, dan stok barang. Laba bersih langsung kelihatan tanpa hitung manual."},
-  {id:"kaswarga", nama:"KasWarga", sub:"Kas RT, iuran warga & arisan", harga:39000, img:"img/kaswarga.webp", url:"https://lynk.id/ibam2178/mljdgeezwklx",
+  {id:"kaswarga", nama:"KasWarga", sub:"Kas RT, iuran warga & arisan", harga:39000, img:"img/kaswarga.webp", url:"https://lynk.id/ibam2178/mljdgeezwklx", demo:"demo/kaswarga/",
    desc:"Iuran warga, kas RT, dan arisan tercatat transparan. Laporan siap dibagikan ke grup warga."},
-  {id:"sewarapi", nama:"SewaRapi", sub:"Kelola usaha rental", harga:59000, img:"img/sewarapi.webp", url:"https://lynk.id/ibam2178/qv61043pmq1p",
+  {id:"sewarapi", nama:"SewaRapi", sub:"Kelola usaha rental", harga:59000, img:"img/sewarapi.webp", url:"https://lynk.id/ibam2178/qv61043pmq1p", demo:"demo/sewarapi/",
    desc:"Jadwal sewa, pelanggan, denda, dan pendapatan rental dalam satu aplikasi. Tidak ada lagi jadwal bentrok."},
   {id:"gratis", nama:"Rumus Laba Bersih & Lembar Kas Harian", sub:"PDF siap cetak", tag:"Gratis", harga:0, img:"img/gratis-rumus-laba.webp", url:"https://lynk.id/ibam2178/6ojgep6zgw6z",
    desc:"Panduan singkat menghitung laba bersih plus lembar kas harian untuk dicetak. Gratis untuk semua."},
@@ -309,7 +310,8 @@ document.getElementById("grid").innerHTML = PRODUK.map(p=>`
   <div class="body">
     <h3>${p.nama}<small>${p.sub}</small></h3>
     <p>${p.desc}</p>
-    <div class="foot"><span><b class="${p.harga===0?"free":""}">${rp(p.harga)}</b>${p.coret?` <s style="color:var(--dim);font-size:13px">${rp(p.coret)}</s>`:""}</span>${beli(p, p.harga===0?"btn-g btn-sm":"btn-p btn-sm")}</div>
+    <div class="foot"><span><b class="${p.harga===0?"free":""}">${rp(p.harga)}</b>${p.coret?` <s style="color:var(--dim);font-size:13px">${rp(p.coret)}</s>`:""}</span>${beli(p, p.harga===0?"btn-g btn-sm":"btn-p btn-sm")}</div>${p.demo?`
+    <a class="btn btn-g btn-sm demo-btn" href="${p.demo}" target="_blank" rel="noopener">Coba demo gratis</a>`:""}
   </div>
 </article>`).join("");
 
