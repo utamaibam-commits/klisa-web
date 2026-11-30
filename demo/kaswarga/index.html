@@ -1270,5 +1270,6 @@ go(TITLES[h0]?h0:'beranda');
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&document.querySelector('link[rel="manifest"]')){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 })();
 </script>
+<script>/* kunci zoom touchpad: cubit di touchpad (dan Ctrl + scroll) terbaca sebagai wheel + ctrlKey */document.addEventListener("wheel",function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});</script>
 </body>
 </html>

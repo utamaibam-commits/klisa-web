@@ -2,7 +2,7 @@
 // Nama cache unik per aplikasi & per versi; hanya menghapus cache miliknya sendiri
 // (aman walau beberapa aplikasi berbagi satu domain).
 const PREFIX = 'sewarapi-demo-';
-const CACHE = PREFIX + 'v1.2';
+const CACHE = PREFIX + 'v1.3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png'];
 const SCOPE = self.registration.scope;
